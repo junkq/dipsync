@@ -1,0 +1,38 @@
+name: dipsync
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 70s
+    read_only: true
+    mem_limit: 512m
+    pids_limit: 96
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    tmpfs:
+      - /tmp
+    volumes:
+      - store:/app/data
+    secrets:
+      - bot_env
+    environment:
+      BOT_ENV_FILE: /run/secrets/bot_env
+      HEALTH_FILE: /tmp/bot-alive
+    healthcheck:
+      test: ["CMD", "node", "-e", "process.exit(Date.now()-require('node:fs').statSync('/tmp/bot-alive').mtimeMs<50000?0:1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+volumes:
+  store:
+secrets:
+  bot_env:
+    file: ${BOT_ENV_FILE:-.env}

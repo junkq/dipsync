@@ -1,0 +1,15 @@
+*
+!package.json
+!pnpm-lock.yaml
+!src/
+!src/**
+!prompts/
+!prompts/**
+!locales/
+!locales/**
+!examples/
+!examples/**
+!scripts/
+!scripts/**
+!tests/
+!tests/**

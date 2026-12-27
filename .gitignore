@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.sqlite*
+secrets/
+data/
+*.log
+*.zip
+*.tar
+*.mp4
+*.session
+.ssh/
+coverage/
